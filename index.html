@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICT Exam Quiz — 200 Questions</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #26354d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-text: #082f49;
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.14);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-text: #ffffff;
+      --correct: #16a34a;
+      --correct-bg: rgba(22, 163, 74, 0.12);
+      --wrong: #dc2626;
+      --wrong-bg: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 20px 0 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .settings-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .block-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .block-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .block-card.special {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .block-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .block-title {
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .block-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .block-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .block-stats {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Quiz View */
+    .hidden { display: none !important; }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-meta {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .quiz-meta strong {
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: clamp(17px, 2.6vw, 20px);
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct);
+      color: #fff;
+      border-color: var(--correct);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong);
+      color: #fff;
+      border-color: var(--wrong);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .kbd-hint {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Navigator Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer {
+      width: min(360px, 92vw);
+      height: 100%;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .nav-dot {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .nav-dot.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+
+    .nav-dot.answered {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent);
+    }
+
+    .nav-dot.correct {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #fff;
+    }
+
+    .nav-dot.wrong {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #fff;
+    }
+
+    /* Results View */
+    .results-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 8px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .score-circle span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mistakes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mistake-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--wrong);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mistake-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .mistake-ans {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .tag-wrong { color: var(--wrong); font-weight: 700; }
+    .tag-correct { color: var(--correct); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 18px 16px; }
+      .option-btn { padding: 12px; font-size: 14px; }
+      .kbd-hint { display: none; }
+      .btn { padding: 11px 16px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" id="homeBtn">
+        <span class="brand-badge">ICT</span>
+        <span class="brand-title">Exam Quiz</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn hidden" id="navToggleBtn">☰ Навигатор</button>
+        <button class="icon-btn" id="themeBtn" title="Сменить тему">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <div class="hero">
+        <h1>ICT для 2603 СИЛАААА</h1>
+        <p>200 вопросов, разбитых на 5 блоков по 40 вопросов. Удобно для телефона и ноутбука.</p>
+      </div>
+
+      <div class="settings-bar">
+        <label class="toggle-pill">
+          <input type="checkbox" id="instantMode" checked />
+          Мгновенная проверка
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="shuffleQ" />
+          Перемешать вопросы
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="shuffleOpt" />
+          Перемешать ответы
+        </label>
+      </div>
+
+      <div class="blocks-grid" id="blocksGrid"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-top">
+        <div class="quiz-meta">
+          <strong id="blockLabel">Блок 1</strong> · Вопрос <strong id="qPos">1</strong> из <strong id="qTotal">40</strong>
+        </div>
+        <div class="quiz-meta">
+          Счёт: <strong id="scoreLive">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-number" id="qOrigNum">Question #1</div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="quiz-controls">
+        <button class="btn btn-secondary" id="prevBtn">← Назад</button>
+        <button class="btn btn-secondary" id="finishBtn">Завершить</button>
+        <button class="btn" id="nextBtn">Далее →</button>
+      </div>
+
+      <div class="kbd-hint">
+        Клавиши: <b>1–5</b> выбрать ответ · <b>← / →</b> переключить вопрос · <b>Enter</b> далее
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="resultsView" class="hidden">
+      <div class="results-card">
+        <div class="score-circle">
+          <div id="resPercent">0%</div>
+          <span id="resFraction">0 / 40</span>
+        </div>
+        <h2 id="resTitle">Тест завершён</h2>
+        <p id="resSub" style="color: var(--muted); margin-top: 6px;"></p>
+        <div class="results-actions">
+          <button class="btn hidden" id="retryMistakesBtn">Повторить ошибки</button>
+          <button class="btn btn-secondary" id="restartBlockBtn">Пройти заново</button>
+          <button class="btn btn-secondary" id="backHomeBtn">На главную</button>
+        </div>
+      </div>
+
+      <div id="mistakesContainer" class="hidden">
+        <h3 style="margin-bottom: 12px;">Разбор ошибок</h3>
+        <div class="mistakes-list" id="mistakesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAVIGATOR DRAWER -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <div class="drawer">
+      <div class="drawer-header">
+        <strong>Навигатор вопросов</strong>
+        <button class="icon-btn" id="closeDrawerBtn">✕</button>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // Format: [id, question, [A, B, C, D, E], correctIndex (0-4)]
+    const QUESTIONS = [
+      [1, "Two hospitals use incompatible patient-record formats. What change most directly enables reliable exchange?", ["Replace local printers", "Increase disk capacity", "Adopt a shared data format", "Change staff passwords", "Increase monitor resolution"], 2],
+      [2, "A university publishes recorded lectures for remote learners. Which ICT function is most directly involved when students receive them?", ["Data deletion", "Distribution", "Hardware maintenance", "Local computation", "Data validation"], 1],
+      [3, "A sensor produces readings that a system converts into a daily report. Which operation creates the report from raw readings?", ["Transmission", "Acquisition", "Authentication", "Processing", "Archiving"], 3],
+      [4, "A business wants its transaction history available next year even when its application is offline. Which capability is essential?", ["Real-time messaging", "Voice recognition", "Live streaming", "Screen rendering", "Persistent storage"], 4],
+      [5, "Two vendors implement the same communication protocol. What is the principal expected benefit?", ["Unlimited bandwidth", "Interoperability", "Identical hardware costs", "Automatic data accuracy", "Identical user interfaces"], 1],
+      [6, "A clinic replaces paper records with searchable electronic records. Which benefit follows most directly?", ["Automatic medical diagnosis", "Elimination of clinical errors", "Faster information retrieval", "Guaranteed patient privacy", "Removal of all storage costs"], 2],
+      [7, "A retailer receives online orders and forwards them to its warehouse. Which pair of ICT functions is central to this workflow?", ["Information processing and exchange", "Printing and scanning only", "Local storage and deletion only", "Hardware assembly and repair", "Screen calibration and formatting"], 0],
+      [8, "A standard is widely adopted by industry without formal approval. How should it be classified?", ["Proprietary hardware failure", "Application interface error", "Formal legal statute", "Unstructured data record", "De facto standard"], 4],
+      [9, "A school purchases computers but staff cannot use digital resources effectively. Which course objective addresses the gap?", ["Develop information and communication competencies", "Replace network cables", "Expand physical storage", "Increase processor clock speed", "Standardize monitor sizes"], 0],
+      [10, "A weather station sends measurements to a central office, where they are archived unchanged. Which operations occur?", ["Processing and deletion", "Formatting and authentication", "Compression and printing", "Calculation and simulation", "Transmission and storage"], 4],
+      [11, "An organization chooses a common electrical interface for peripherals. What problem is the standard intended to reduce?", ["Poor spelling in reports", "Incompatibility between devices", "Unauthorized file access", "Incorrect business decisions", "Insufficient staff training"], 1],
+      [12, "A digital service collects applications, checks them and sends decisions. Which sequence best describes its information workflow?", ["Input, processing, output", "Output, input, processing", "Output, storage, input", "Storage, output, input", "Processing, output, input"], 0],
+      [13, "A running application loses unsaved edits after a power failure, but saved documents remain. Where were the unsaved edits most likely held?", ["ROM", "Hard disk", "RAM", "Flash drive", "Optical disk"], 2],
+      [14, "A computer must retain startup instructions while unplugged. Which memory characteristic is required?", ["Volatility", "Temporary buffering only", "High display resolution", "Non-volatility", "Sequential input"], 3],
+      [15, "A workstation has sufficient storage but slows when many programs are open. Which upgrade most directly increases working-memory capacity?", ["Keyboard", "ROM", "Monitor", "Optical drive", "RAM"], 4],
+      [16, "A user scans a printed contract and views it on a screen. Which device sequence is involved?", ["Storage then input only", "Output then input", "Input then output", "Processing then storage only", "Output then storage only"], 2],
+      [17, "A company needs portable storage without moving mechanical parts. Which option best fits?", ["USB flash drive", "Floppy disk", "Hard disk drive", "DVD drive", "Magnetic tape"], 0],
+      [18, "A recording studio converts speech into digital data. Which peripheral supplies the original input?", ["Speaker", "Microphone", "Projector", "Monitor", "Printer"], 1],
+      [19, "A bank needs a system for large-scale centralized transaction processing. Which computer category best fits the lecture classification?", ["Mainframe", "Personal laptop", "Palmtop", "Netbook", "Desktop workstation"], 0],
+      [20, "A student needs to work on assignments while travelling without a fixed workstation. Which category best meets the requirement?", ["Laptop", "Rack server", "Central storage array", "Desktop tower", "Mainframe"], 0],
+      [21, "A computer receives numbers and calculates their average. Which component executes the calculation instructions?", ["Keyboard", "ROM chip", "Monitor", "External disk", "CPU"], 4],
+      [22, "A DVD is read using a laser. Which storage category does it belong to?", ["Magnetic", "Volatile semiconductor", "Mechanical input", "Flash", "Optical"], 4],
+      [23, "A user needs a printed copy of an electronic report. Which peripheral converts digital information into the required output?", ["Printer", "Keyboard", "Scanner", "Microphone", "Webcam"], 0],
+      [24, "A program is stored on disk and then opened. Which component holds its active instructions during execution?", ["RAM", "Optical medium only", "Monitor", "Keyboard controller", "Printer buffer only"], 0],
+      [25, "A company rents computing capacity from a remote provider instead of buying its own servers. Which approach is illustrated?", ["Manual data processing", "Firmware installation", "Standalone computing", "Cloud computing", "Local optical storage"], 3],
+      [26, "A keyboard works physically but its controlling program is corrupted. Which category contains the fault?", ["Output hardware", "Software", "Electrical connector", "Magnetic media", "Input hardware"], 1],
+      [27, "A computer displays a calculated result and saves it to disk. Which two functions follow processing?", ["Input and processing", "Processing and input", "Output and storage", "Input and output", "Storage and input"], 2],
+      [28, "A user wants to distinguish a physical component from instructions controlling it. Which pair is correctly classified?", ["CPU as hardware; operating system as software", "CPU as software; operating system as hardware", "Printer as software; driver as hardware", "RAM as software; spreadsheet as hardware", "Keyboard as software; firmware as hardware"], 0],
+      [29, "A storage device records data magnetically on rotating platters. Which device is described?", ["Hard disk drive", "DVD", "ROM chip", "USB flash drive", "Solid-state drive"], 0],
+      [30, "A new printer is detected but cannot interpret operating-system commands. Which software should be checked first?", ["Spreadsheet", "Device driver", "Web browser", "Word processor", "Presentation editor"], 1],
+      [31, "An application needs memory allocation and access to a disk. Which software coordinates these resources?", ["Text editor", "Operating system", "Media player", "Web page", "Database report"], 1],
+      [32, "A developer releases a free copyrighted program but prohibits resale. Which licensing category best matches?", ["Public-domain software", "Shareware requiring payment for continued use", "Freeware", "Hardware firmware license only", "Commercial subscription only"], 2],
+      [33, "A program is offered for evaluation and its author requests payment for regular use. Which distribution model is illustrated?", ["Hardware rental", "Operating-system driver", "Public-domain software", "Shareware", "Freeware without payment request"], 3],
+      [34, "An organization installs a revised application that fixes known defects and adds features. What is this action?", ["File compression", "User authentication", "Hardware replacement", "Data backup", "Software upgrade"], 4],
+      [35, "A factory uses programmable machines to assemble products repeatedly. Which emerging technology is central?", ["Robotics", "Virtual reality", "Computer-assisted translation", "Holographic imaging", "Biometrics"], 0],
+      [36, "A security system verifies a person using a fingerprint rather than a password. Which approach is used?", ["Optical storage", "Virtual simulation", "Machine translation", "Robotic control", "Biometric authentication"], 4],
+      [37, "A trainee practices operating equipment in an immersive simulated environment. Which technology best fits?", ["Biometric identification", "File compression", "Computer-assisted translation", "Quantum cryptography", "Virtual reality"], 4],
+      [38, "A multilingual office needs software to assist conversion of documents between languages. Which technology is appropriate?", ["Biometrics", "Virtual reality", "Computer-assisted translation", "Robotics", "Vision enhancement"], 2],
+      [39, "A system interprets patterns in data to imitate aspects of human decision-making. Which technology is most relevant?", ["Optical storage", "Holographic display", "Artificial intelligence", "Network cabling", "File management"], 2],
+      [40, "A communication research project exploits quantum properties for security. Which field is involved?", ["Quantum cryptography", "Biometric scanning", "Robotic automation", "Computer graphics", "Virtual reality"], 0],
+      [41, "A device helps a user see objects in poor lighting. Which emerging technology category best fits?", ["Quantum cryptography", "Computer-assisted translation", "Biometric enrollment", "Vision enhancement", "Robotics"], 3],
+      [42, "A user needs to write reports rather than manage hardware resources. Which software category should be selected?", ["Firmware", "System software", "Application software", "Operating-system utilities", "Device drivers"], 2],
+      [43, "A utility checks storage for errors while a spreadsheet calculates budgets. Which classification is correct?", ["Utility is system software; spreadsheet is application software", "Utility is application software; spreadsheet is system software", "Both are firmware", "Both are device drivers", "Both are operating systems"], 0],
+      [44, "A company installs software on more computers than its license permits. Which issue is most directly involved?", ["Screen ergonomics", "File compression", "Unauthorized software use", "Network topology", "Hardware compatibility"], 2],
+      [45, "A system identifies employees by facial features. What distinguishes this from password-based access?", ["It uses a memorized secret", "It uses a file extension", "It uses a network address", "It uses a storage format", "It uses a physical characteristic"], 4],
+      [46, "A designer wants a three-dimensional visual representation rather than a flat diagram. Which technology is most directly relevant?", ["3D imaging", "Machine translation", "Software licensing", "Network routing", "Data backup"], 0],
+      [47, "A novice user must discover available actions without memorizing commands. Which interface is most appropriate?", ["Text command prompt only", "Command-line interface without help", "Graphical interface with menus", "Batch script interface", "Raw machine-code interface"], 2],
+      [48, "An expert repeatedly performs the same task using typed instructions. Which interface best supports direct command entry?", ["CLI", "Voice-only interface", "Gesture-only interface", "GUI icon grid", "Touch-only menu"], 0],
+      [49, "Users repeatedly click the wrong button because two controls look identical. Which improvement addresses the problem?", ["Make controls visually distinguishable", "Change file extensions", "Replace the network switch", "Increase CPU frequency", "Increase disk capacity"], 0],
+      [50, "A user completes a task correctly but requires many unnecessary steps. Which usability concern is most directly affected?", ["File integrity", "Efficiency", "Network bandwidth", "Storage durability", "Data confidentiality"], 1],
+      [51, "A prototype is tested with representative users before release. What is the principal purpose?", ["Increase physical memory", "Replace the operating system", "Encrypt stored records", "Allocate IP addresses", "Identify interaction problems"], 4],
+      [52, "A user with limited vision cannot read small labels. Which change directly addresses the physical limitation?", ["Reduce disk usage", "Change network protocol", "Add more menu levels", "Increase readable text size", "Hide all labels"], 3],
+      [53, "An employee experiences wrist discomfort after long computer sessions. Which intervention is most relevant?", ["Adjust keyboard and wrist position", "Compress documents", "Change browser protocol", "Install a database", "Increase processor speed"], 0],
+      [54, "A system receives spoken instructions while the user's hands are occupied. Which interface is being used?", ["Graphical mouse interface", "Command-line typing", "Voice interface", "File directory interface", "Optical disk interface"], 2],
+      [55, "A touchscreen kiosk lets visitors select options by tapping icons. Which interaction method is central?", ["Magnetic storage", "Batch processing", "Direct touch interaction", "Voice recognition", "Typed command entry"], 2],
+      [56, "A designer wants to know whether users feel satisfied after completing a task. Which area is most directly studied?", ["Network addressing", "Hardware licensing", "Database normalization", "User experience", "File allocation"], 3],
+      [57, "An interface shows a confirmation message after saving a file. What interaction function does this provide?", ["Network routing", "File encryption", "Memory allocation", "Data compression", "Feedback"], 4],
+      [58, "A menu presents dozens of unrelated actions in a single long list. Which redesign most directly reduces cognitive effort?", ["Disable all visual cues", "Group related actions logically", "Change file format", "Increase storage capacity", "Replace input hardware"], 1],
+      [59, "A user cannot tell whether a button is clickable. Which design change best communicates its function?", ["Change the database field type", "Remove the button label", "Use a recognizable control appearance", "Compress the interface images only", "Increase network bandwidth"], 2],
+      [60, "A monitor is positioned so the user must continually bend the neck. Which design concern is violated?", ["Workspace ergonomics", "File hierarchy", "Network interoperability", "Software licensing", "Data integrity"], 0],
+      [61, "A developer evaluates a prototype against the tasks users need to accomplish. Which approach is illustrated?", ["Network packet filtering", "File compression", "User-centered interaction design", "Database backup", "Hardware-only benchmarking"], 2],
+      [62, "A student wants to duplicate a report in another folder while retaining the original. Which operation is appropriate?", ["Move", "Copy and paste", "Cut and paste", "Delete", "Rename"], 1],
+      [63, "A file must be relocated without leaving a duplicate at its original location. Which operation is appropriate?", ["Create shortcut", "Cut and paste", "Copy and paste", "Change extension", "Rename only"], 1],
+      [64, "Files 3 through 9 appear consecutively in a Windows folder. Which selection method selects exactly that range?", ["Click file 3, then Shift-click file 9", "Ctrl-click file 3 only", "Select all files", "Click file 9 only", "Click file 3, then Ctrl-click file 9"], 0],
+      [65, "A user needs files 2, 5 and 8 from a list of ten. Which method selects only those files?", ["Select all", "Shift-click files 2 and 8", "Click file 2 then file 8 without modifiers", "Shift-click file 8 only", "Ctrl-click each required file"], 4],
+      [66, "A folder contains report.docx and report.xlsx. Why can both coexist?", ["Their complete filenames differ", "They occupy different root drives", "They have identical extensions", "They have the same file type", "One must be a shortcut"], 0],
+      [67, "A student changes report.docx to report.xlsx without converting its contents. What is the likely issue?", ["The document automatically becomes a spreadsheet", "The file is automatically compressed", "The file becomes read-only", "The extension no longer reliably describes the file format", "The file is automatically backed up"], 3],
+      [68, "A project has separate data, reports and images. Which structure best supports retrieval?", ["Identical filenames without extensions", "All files in one unrelated system folder", "A single shortcut for every category", "A project folder with three category subfolders", "A separate root drive for every file"], 3],
+      [69, "A user wants to back up all files organized under a personal root folder. Which action is most efficient?", ["Copy the root folder and its contents to backup storage", "Rename every subfolder", "Copy only the most recent shortcut", "Delete the root after copying one file", "Copy only its name"], 0],
+      [70, "A file is moved from Projects/2025 to Projects/2026. Which property necessarily changes?", ["Its contents", "Its filename", "Its application type", "Its location in the hierarchy", "Its file format"], 3],
+      [71, "A user creates a folder inside another folder. How are the two related?", ["Two file extensions", "Parent and child", "Two file types", "Two storage devices", "Two root folders"], 1],
+      [72, "A document is renamed within its original folder. Which characteristic need not change?", ["Its displayed filename", "Its directory entry name", "Its name in the directory", "Its contents", "Its full pathname"], 3],
+      [73, "A teacher wants to find all spreadsheet files among mixed documents. Which attribute is most useful for initial filtering?", ["Creation time alone", "File size alone", "Owner name alone", "File extension", "Folder color"], 3],
+      [74, "A user copies a folder containing nested subfolders. Which result is expected from a normal recursive folder copy?", ["All subfolders become shortcuts", "The original is removed", "All file types are converted", "Only the folder name is copied", "The nested structure is duplicated"], 4],
+      [75, "A student accidentally selects all files between two nonadjacent targets. Which selection method likely caused this?", ["Shift-click range selection", "Rename", "Ctrl-click individual selection", "Single click", "Cut and paste"], 0],
+      [76, "A project folder contains the only copy of important files. Which strategy best protects against loss of that storage device?", ["Rename the project folder", "Change extensions", "Maintain a separate backup copy", "Create a shortcut on the same drive", "Move files within the same drive"], 2],
+      [77, "A student table contains two students with the same name. Which field is most suitable as a primary key?", ["Department name", "First name", "Last name", "Birth month", "Unique student ID"], 4],
+      [78, "A table has 120 student records and six fields. How many data rows does it contain?", ["126", "6", "120", "720", "20"], 2],
+      [79, "A table contains one row per employee and a salary column. What does the salary column represent?", ["A record", "A database", "A primary key by necessity", "A field", "A query"], 3],
+      [80, "A university wants only records of students enrolled in ICT. Which query operation is needed?", ["Sum student IDs", "Delete all other records", "Add a new field for each student", "Retrieve records matching a criterion", "Change all course values"], 3],
+      [81, "A staff member corrects an existing student's address. Which database operation is appropriate?", ["Insert a duplicate record", "Create a new database", "Delete the entire table", "Aggregate all addresses", "Edit the existing record"], 4],
+      [82, "A new student enrolls and has no existing record. Which operation is appropriate?", ["Add a record", "Delete a record", "Rename a field", "Calculate an aggregate", "Edit an unrelated record"], 0],
+      [83, "A student withdraws and the institution explicitly requires removal of that student's row. Which operation is appropriate?", ["Rename the table", "Delete the whole table", "Change every record", "Delete the selected record", "Add a blank field"], 3],
+      [84, "A manager needs the total sales across all transactions. Which query result is required?", ["Field name list", "Individual transaction identifier", "Aggregate sum", "Unfiltered text labels", "Table structure only"], 2],
+      [85, "A table has fields ID, Name and DateOfBirth. Which field type best preserves calendar semantics for DateOfBirth?", ["Image", "Boolean", "Integer identifier", "Date", "Currency"], 3],
+      [86, "A field records whether a fee has been paid, with exactly two possible states. Which type is most suitable?", ["Currency", "Date", "Long text", "Boolean", "Image"], 3],
+      [87, "A student ID is unique but names repeat. Which design prevents ambiguity when editing a particular student?", ["Select by first name alone", "Select by department alone", "Select by last name alone", "Select by unique ID", "Select by birth month alone"], 3],
+      [88, "A database contains Students and Courses tables. What makes them relational rather than unrelated collections?", ["A single record in each table", "The same display color", "Identical field names in every table", "Identical file sizes", "Logical relationships between their data"], 4],
+      [89, "A query selects records with Score greater than 70. Scores are 65, 70, 71 and 90. How many records qualify?", ["0", "2", "3", "4", "1"], 1],
+      [90, "A query selects records with Score at least 70. Scores are 65, 70, 71 and 90. How many qualify?", ["2", "1", "0", "4", "3"], 4],
+      [91, "A table contains five records with amounts 10, 20, 30, 40 and 50. What aggregate total should a query return?", ["100", "150", "120", "30", "50"], 1],
+      [92, "A table stores one structured data item per row. Which term describes an entire row containing ID, name and date?", ["Tuple", "Query criterion", "Column", "Database schema alone", "Field"], 0],
+      [93, "A database user needs to view selected records without changing stored values. Which action best fits?", ["Table deletion", "Record insertion", "Deletion query", "Record update", "Retrieval query"], 4],
+      [94, "A formula =B2*$E$1 is copied two rows down. What is the resulting formula?", ["=$B$4*E1", "=B4*$E$3", "=B4*$E$1", "=B2*$E$3", "=B2*$E$1"], 2],
+      [95, "A formula =B3*$E$1 is copied two rows down. What is the resulting formula?", ["=$B$5*E1", "=B5*$E$1", "=B5*$E$3", "=B3*$E$3", "=B3*$E$1"], 1],
+      [96, "A formula =B4*$E$1 is copied two rows down. What is the resulting formula?", ["=B4*$E$3", "=B4*$E$1", "=B6*$E$1", "=$B$6*E1", "=B6*$E$3"], 2],
+      [97, "A formula =B5*$E$1 is copied two rows down. What is the resulting formula?", ["=B5*$E$1", "=B5*$E$3", "=B7*$E$1", "=B7*$E$3", "=$B$7*E1"], 2],
+      [98, "A formula =B6*$E$1 is copied two rows down. What is the resulting formula?", ["=$B$8*E1", "=B6*$E$1", "=B6*$E$3", "=B8*$E$1", "=B8*$E$3"], 3],
+      [99, "A formula =B7*$E$1 is copied two rows down. What is the resulting formula?", ["=B9*$E$3", "=B9*$E$1", "=B7*$E$1", "=$B$9*E1", "=B7*$E$3"], 1],
+      [100, "Cells A1:A3 contain 3, 8 and 13. What does =AVERAGE(A1:A3) return?", ["13", "8", "24", "3", "9"], 1],
+      [101, "Cells A1:A3 contain 4, 9 and 14. What does =AVERAGE(A1:A3) return?", ["4", "9", "14", "10", "27"], 1],
+      [102, "Cells A1:A3 contain 5, 10 and 15. What does =AVERAGE(A1:A3) return?", ["30", "5", "10", "11", "15"], 2],
+      [103, "Cells A1:A3 contain 6, 11 and 16. What does =AVERAGE(A1:A3) return?", ["12", "6", "33", "16", "11"], 4],
+      [104, "A model accepts integer quantities from 1 to 20 inclusive. Which test input is an extreme valid value?", ["10", "20", "0", "21", "-1"], 1],
+      [105, "A model accepts integer quantities from 1 to 30 inclusive. Which test input is an extreme valid value?", ["0", "30", "15", "31", "-1"], 1],
+      [106, "A model accepts integer quantities from 1 to 40 inclusive. Which test input is an extreme valid value?", ["-1", "40", "0", "41", "20"], 1],
+      [107, "A model accepts integer quantities from 1 to 50 inclusive. Which test input is an extreme valid value?", ["51", "0", "50", "25", "-1"], 2],
+      [108, "A spreadsheet model predicts cost when fuel price changes. Which technique evaluates alternative prices without changing the model structure?", ["Cell shading", "Chart labeling", "What-if analysis", "Text alignment", "File renaming"], 2],
+      [109, "A test expects 50 but the spreadsheet returns 45. Which conclusion is justified?", ["The model is necessarily correct", "Actual and expected outcomes differ", "The test data must be extreme", "The chart is necessarily wrong", "The file is corrupted"], 1],
+      [110, "A formula uses SUM inside another function. What is this structure called?", ["Named range", "Cell formatting", "Nested function", "Absolute reference", "Chart series"], 2],
+      [111, "A manager wants to show monthly changes in sales across a year. Which chart is most appropriate?", ["Line chart", "Pie chart of one month", "Single-cell text label", "Unformatted table heading", "Static image without data"], 0],
+      [112, "A training application lets users choose which video to play next. Which characteristic distinguishes it from a fixed presentation?", ["Fixed linear sequence", "File naming", "Magnetic storage", "Interactivity", "Text-only output"], 3],
+      [113, "A designer needs to explain a machine's internal motion using generated drawings. Which medium is most suitable?", ["Static text", "Audio narration alone", "Spreadsheet table", "Animation", "Still photograph"], 3],
+      [114, "A documentary requires realistic moving images of an actual event. Which medium best fits?", ["Still diagram", "Text", "Audio only", "Video", "Static graphic"], 3],
+      [115, "A user needs spoken instructions while looking away from the screen. Which multimedia element is most appropriate?", ["Static graphics", "Still image", "Audio", "Text", "Silent animation"], 2],
+      [116, "A diagram must show the relationships between components without motion. Which element best fits?", ["Graphics", "Video", "Animation", "Speech", "Audio"], 0],
+      [117, "A website needs shorter download times for large multimedia files. Which technique directly reduces file size?", ["Adding duplicate frames", "Increasing resolution", "Compression", "Renaming", "Changing folder names"], 2],
+      [118, "A multimedia menu must communicate available navigation choices through words. Which element serves this function?", ["Audio waveform", "Video frame rate", "3D rendering", "Image compression", "Text"], 4],
+      [119, "A sequence of static images is displayed rapidly to create apparent movement. Which technique is used?", ["File indexing", "Audio sampling", "Animation", "Static illustration", "Text formatting"], 2],
+      [120, "A recorded lecture includes speech, moving pictures and captions. Which combination is present?", ["Video and graphics only", "Graphics and text only", "Audio and graphics only", "Text and animation only", "Audio, video and text"], 4],
+      [121, "A presentation must convey a geographical layout visually rather than verbally. Which element is most suitable?", ["Sound effect", "Music score", "Text-only heading", "Map graphic", "Audio recording"], 3],
+      [122, "A developer adds music to a silent animation. Which multimedia element is newly introduced?", ["Video", "Audio", "Animation", "Text", "Static graphic"], 1],
+      [123, "A user controls the order in which learning modules are presented. Which multimedia structure is illustrated?", ["Single still image", "Static printed document", "Uncontrolled broadcast", "Interactive nonlinear presentation", "Fixed linear playback"], 3],
+      [124, "A multimedia project has limited storage and many live recordings. Which design concern is most relevant?", ["Text font selection alone", "Keyboard layout", "Menu label spelling alone", "Folder naming alone", "Video storage requirements"], 4],
+      [125, "A diagram is created using computer graphics rather than photographed live footage. Which category best describes it?", ["Audio", "Speech", "Graphic illustration", "Live video", "Text-only content"], 2],
+      [126, "A multimedia designer combines text, diagrams, narration and moving images. Which purpose best explains the combination?", ["Represent information through multiple media", "Eliminate the need for storage", "Convert all information into text", "Replace all user interaction", "Guarantee zero transmission delay"], 0],
+      [127, "A workstation must send packets to a different IP network. Which device normally performs this forwarding?", ["Hub", "Local printer", "Repeater", "Router", "Network cable alone"], 3],
+      [128, "A LAN device forwards Ethernet frames toward the appropriate port rather than broadcasting every frame. Which device is described?", ["Wireless antenna alone", "Modem", "Router used only for WAN access", "Switch", "Hub"], 3],
+      [129, "A basic Ethernet hub receives a frame on one port. What does it do?", ["Stores it as a database record", "Repeats it to the other ports", "Encrypts the frame", "Selects only the destination port", "Resolves a domain name"], 1],
+      [130, "An office needs a shared printer accessible to several computers. Which network benefit is illustrated?", ["Data compression", "Local-only processing", "Screen calibration", "Resource sharing", "Software licensing"], 3],
+      [131, "Two offices in distant cities need network connectivity. Which network scope best describes the connection?", ["Standalone computer", "Local peripheral bus", "LAN confined to one room", "Personal area network", "WAN"], 4],
+      [132, "A company wants an internal website accessible only within its organization. Which environment best fits?", ["Standalone optical disk", "Public broadcast network", "Personal Bluetooth connection", "Intranet", "Public Internet website"], 3],
+      [133, "A laptop connects wirelessly to an office access point. Which technology is most directly involved?", ["Fiber optics", "Wi-Fi", "Optical disc", "Wired Ethernet only", "Magnetic tape"], 1],
+      [134, "A user connects a nearby wireless headset to a laptop. Which technology best fits this short-range peripheral link?", ["DSL cable", "Satellite WAN", "Bluetooth", "Fiber optics", "Wired Ethernet"], 2],
+      [135, "A desktop lacks a network interface. Which component enables it to connect to a network?", ["Sound card", "CPU cooler", "Optical drive", "NIC", "Monitor adapter"], 3],
+      [136, "A network uses light pulses to transmit data. Which medium is being used?", ["Magnetic disk", "Coaxial copper", "USB flash storage", "Fiber-optic cable", "Twisted-pair copper"], 3],
+      [137, "A network transfers 80 megabits in 10 seconds, ignoring overhead. What is its average transfer rate?", ["800 Mbps", "8 Mbps", "0.8 Mbps", "10 Mbps", "80 Mbps"], 1],
+      [138, "A network transfers 120 megabits in 15 seconds, ignoring overhead. What is its average transfer rate?", ["15 Mbps", "8 Mbps", "120 Mbps", "1800 Mbps", "12 Mbps"], 1],
+      [139, "A file server fails and users cannot access centrally stored documents. Which disadvantage is illustrated?", ["Improved resource sharing", "Dependence on shared network resources", "Increased local independence", "Reduced hardware costs", "Automatic backup success"], 1],
+      [140, "A malicious program spreads from one connected workstation to others. Which network risk is illustrated?", ["Higher transfer rate", "Improved communication", "Centralized printing", "Reduced data duplication", "Propagation of malware"], 4],
+      [141, "A household needs a company to provide Internet connectivity. Which service provider is required?", ["Graphics editor", "Operating-system utility", "Web authoring tool", "DBMS vendor", "ISP"], 4],
+      [142, "A network contains computers, printers and servers. Which term can describe any connected device?", ["Topology", "Data rate", "Protocol", "Bandwidth", "Node"], 4],
+      [143, "A network access link requires signal conversion by a communications device. Which device is intended for that function?", ["Monitor", "Keyboard", "Modem", "Printer", "File server"], 2],
+      [144, "A company stores documents on one server so employees can access them from different workstations. Which advantage is demonstrated?", ["Removal of all access controls", "Guaranteed immunity to malware", "Independent local-only storage", "Centralized data access", "Elimination of network costs"], 3],
+      [145, "A browser knows a hostname but needs its IP address. Which service should it use?", ["HTML", "DNS", "FTP", "POP3", "SMTP"], 1],
+      [146, "A user sends an email through a mail server. Which protocol is responsible for mail transfer?", ["IMAP", "SMTP", "POP3", "HTTP", "DNS"], 1],
+      [147, "A user wants messages to remain on a remote mail server and be accessible from multiple devices. Which protocol best fits?", ["TELNET", "IMAP", "DNS", "FTP", "SMTP"], 1],
+      [148, "A mail client uses the simple download-and-delete model described in the lecture. Which protocol is most appropriate?", ["POP3", "SMTP", "SSH", "DNS", "HTTP"], 0],
+      [149, "A browser needs encrypted HTTP communication with a web server. Which protocol should be used?", ["HTTPS", "SMTP", "POP3", "HTTP without TLS", "FTP"], 0],
+      [150, "A user needs a protocol specifically designed for transferring files. Which protocol fits?", ["DNS", "SMTP", "IMAP", "FTP", "POP3"], 3],
+      [151, "Which address is valid under the lecture's four-octet IPv4 format?", ["192.168.-1.2", "192.168.1", "192.168.1.256", "192.168.1.254", "192.168.1.2.3"], 3],
+      [152, "A network administrator checks the bit length of a standard IPv4 address. Which value is correct?", ["16 bits", "64 bits", "128 bits", "32 bits", "48 bits"], 3],
+      [153, "A browser receives a URL identifying the location of a document. Which URI category is illustrated?", ["Name only", "File extension", "IP routing table", "Mail transfer command", "Locator"], 4],
+      [154, "A resource identifier names a work without specifying its current location. Which category best fits?", ["SMTP command", "URN", "IPv4 subnet", "HTML tag", "URL locator only"], 1],
+      [155, "A server receives mail on conventional TCP port 25 as described in the lecture. Which service is expected?", ["HTTPS", "SMTP", "DNS", "IMAP", "POP3"], 1],
+      [156, "A mail client connects to conventional port 143 as described in the lecture. Which service is expected?", ["HTTP", "SMTP", "POP3", "FTP", "IMAP"], 4],
+      [157, "A mail client connects to conventional port 110 as described in the lecture. Which service is expected?", ["HTTPS", "SMTP", "SSH", "IMAP", "POP3"], 4],
+      [158, "Several hostnames refer to the same server address. Which DNS capability is illustrated?", ["File compression", "HTML rendering", "Host aliasing", "Email deletion", "Local printing"], 2],
+      [159, "DNS returns different addresses for replicated servers to distribute requests. Which capability is illustrated?", ["Text formatting", "Local storage", "Load distribution", "File encryption", "Mail retrieval"], 2],
+      [160, "A browser resolves a domain and then opens a TCP connection. What information is obtained during resolution?", ["Local file extension", "CSS font size", "User password", "IP address", "HTML body content"], 3],
+      [161, "Two programs agree on message formats and communication rules before exchanging data. What is this agreement called?", ["Storage medium", "Communication protocol", "File extension", "Database record", "User interface"], 1],
+      [162, "A developer wants to change the appearance of every page without rewriting their content. Which layer should be modified?", ["Presentation layer", "Behavior layer", "Content layer", "Storage layer", "Network layer"], 0],
+      [163, "A page needs a new paragraph while its appearance remains unchanged. Which technology defines that content?", ["HTML", "CSS", "DNS", "FTP", "SMTP"], 0],
+      [164, "A button must display a popup when clicked. Which web development layer is responsible?", ["Behavior layer", "Content layer alone", "Storage layer", "Physical layer", "Presentation layer alone"], 0],
+      [165, "A developer writes <a href=\"report.html\">Report</a>. What is the destination?", ["html only", "a", "href", "Report", "report.html"], 4],
+      [166, "A developer writes <img src=\"logo.png\" alt=\"Logo\">. Which value identifies the image resource?", ["alt", "logo.png", "Logo", "src", "img"], 1],
+      [167, "A page must display a paragraph of text. Which markup is appropriate?", ["<img src=\"Welcome\">", "<p>Welcome</p>", "<title>Welcome</title>", "<link href=\"Welcome\">", "<head>Welcome</head>"], 1],
+      [168, "A browser tab should show the text ICT Course. Which element should contain it?", ["<img>", "<p>", "<div>", "<a>", "<title>"], 4],
+      [169, "A developer wants a visible heading in the main page rather than metadata. Where should it be placed?", ["Inside the file extension", "Inside body", "Inside title", "Inside an image source attribute", "Inside a CSS declaration"], 1],
+      [170, "A stylesheet must make paragraph text blue. Which declaration is appropriate?", ["height: blue;", "font-size: blue;", "width: blue;", "background-color: blue;", "color: blue;"], 4],
+      [171, "A stylesheet must increase text size to 18 pixels. Which declaration is appropriate?", ["color: 18px;", "background-color: 18px;", "font-size: 18px;", "text-align: 18px;", "font-style: 18px;"], 2],
+      [172, "A website uses one external stylesheet for ten pages. What is the main maintenance advantage?", ["HTML content is automatically translated", "All hyperlinks become valid automatically", "Shared formatting can be updated centrally", "Server storage is eliminated", "Each page needs duplicated style rules"], 2],
+      [173, "A page contains a link to a file that has been moved. Which pre-publication test detects this issue?", ["Hyperlink testing", "Image compression only", "Keyboard layout testing", "Font-size testing only", "Color selection only"], 0],
+      [174, "A developer wants to distinguish the content from formatting in a web page. Which pairing is correct?", ["CSS for content; HTML for presentation", "SMTP for content; DNS for presentation", "HTML for content; CSS for presentation", "DNS for content; HTML for behavior", "FTP for content; POP3 for presentation"], 2],
+      [175, "A file named index.txt contains HTML markup. Which extension is conventionally appropriate for publishing it as an HTML page?", [".png", ".css", ".html", ".xlsx", ".mp3"], 2],
+      [176, "A page uses <a href=\"page2.html\">Next</a>. Which text is normally visible to the user?", ["href", "page2.html", "a", "Next", "html"], 3],
+      [177, "A developer wants to modify the destination of a hyperlink without changing its displayed label. Which attribute should be edited?", ["font-size", "alt", "href", "src", "color"], 2],
+      [178, "A developer wants to replace an embedded image without changing the surrounding paragraph. Which attribute should be edited?", ["title element", "href", "text-align", "font-size", "src"], 4],
+      [179, "A confidential file is copied by an unauthorized user without changing it. Which security property is directly violated?", ["Physical ergonomics", "Data recovery", "Integrity", "Availability", "Confidentiality"], 4],
+      [180, "An attacker changes grades in a database while leaving the service online. Which property is directly violated?", ["Availability", "Integrity", "Software licensing", "Confidentiality by necessity", "Physical safety"], 1],
+      [181, "A service becomes inaccessible to legitimate users due to malicious traffic. Which property is directly violated?", ["Availability", "Physical ergonomics", "Copyright", "Confidentiality by necessity", "Integrity by necessity"], 0],
+      [182, "A program disguises itself as a useful application while performing malicious actions. Which malware category best fits?", ["Trojan horse", "Firewall", "Worm", "Encryption tool", "Backup utility"], 0],
+      [183, "Malware spreads independently across networked computers. Which category best fits?", ["Worm", "Firewall", "Device driver", "Trojan horse without replication", "Data recovery tool"], 0],
+      [184, "A fraudulent message asks a user to enter credentials on a fake login page. Which attack is illustrated?", ["Phishing", "Data backup", "Network routing", "File compression", "Software upgrade"], 0],
+      [185, "An attacker uses stolen personal information to impersonate another person. Which threat is illustrated?", ["Data aggregation", "Software licensing", "Physical overheating", "Identity theft", "File management"], 3],
+      [186, "A company transforms readable data into ciphertext to protect it during transmission. Which technology is used?", ["File renaming", "Compression", "Data deletion", "Encryption", "Authentication alone"], 3],
+      [187, "A user must prove identity before accessing a system. Which process is involved?", ["Routing", "Formatting", "Compression", "Authentication", "Data aggregation"], 3],
+      [188, "A network administrator wants to restrict traffic according to security rules. Which tool is most appropriate?", ["Firewall", "File archiver", "Spreadsheet", "Media player", "Optical drive"], 0],
+      [189, "A security team wants alerts when suspicious network activity is detected. Which technology best fits?", ["Text editor", "Backup disk alone", "Intrusion detection system", "Web stylesheet", "Printer driver"], 2],
+      [190, "A storage failure destroys the original files. Which preparation enables recovery?", ["File renaming", "Screen locking alone", "Changing text color", "Deleting temporary shortcuts", "Separate backup copies"], 4],
+      [191, "A computer lab has drinks next to powered equipment. Which action directly reduces the electrical risk?", ["Keep liquids away from equipment", "Change network topology", "Compress files", "Install a spreadsheet", "Increase monitor brightness"], 0],
+      [192, "A lab has cables crossing walking paths. Which intervention directly reduces injury risk?", ["Increase CPU speed", "Change passwords", "Install a web browser", "Encrypt files", "Use cable ducts and secure cables"], 4],
+      [193, "A computer is overheating because its ventilation openings are covered. Which action addresses the cause?", ["Change file extensions", "Add more network users", "Increase screen brightness", "Disable backups", "Uncover vents and ensure airflow"], 4],
+      [194, "A power strip has too many devices connected. Which action reduces fire risk?", ["Cover the power strip", "Avoid overloading sockets and extensions", "Increase the number of adapters", "Disable antivirus software", "Move cables under a rug"], 1],
+      [195, "An employee installs copyrighted software without the required license. Which issue is involved?", ["Network latency", "Loss of data availability by necessity", "Physical overheating", "File compression", "Violation of software copyright or licensing"], 4],
+      [196, "A company encrypts a file but an attacker deletes it. Which additional measure most directly supports recovery?", ["Maintain backups", "Disable authentication", "Rename the file", "Increase encryption key length only", "Change screen resolution"], 0],
+      [197, "A password is stolen and used to access restricted records. Which security mechanism was bypassed using stolen credentials?", ["Data compression", "Network cabling", "Authentication", "File formatting", "Physical ventilation"], 2],
+      [198, "A system remains online and records are unchanged, but private information is exposed. Which security objective failed?", ["Physical safety", "Data recovery", "Integrity", "Availability", "Confidentiality"], 4],
+      [199, "A company loses customer trust after private records are exposed. Which consequence is illustrated?", ["Improved physical safety", "Reputational damage", "Reduced need for security", "Improved data integrity", "Guaranteed revenue growth"], 1],
+      [200, "A security plan includes traffic filtering, suspicious-activity alerts and backups. Which combination of objectives does it address?", ["Only software licensing", "Only data formatting", "Only physical safety", "Prevention, detection and recovery", "Only information retrieval"], 3]
+    ];
+
+    const BLOCKS = [
+      { id: "b1", title: "Блок 1", sub: "Вопросы 1–40", range: [0, 40] },
+      { id: "b2", title: "Блок 2", sub: "Вопросы 41–80", range: [40, 80] },
+      { id: "b3", title: "Блок 3", sub: "Вопросы 81–120", range: [80, 120] },
+      { id: "b4", title: "Блок 4", sub: "Вопросы 121–160", range: [120, 160] },
+      { id: "b5", title: "Блок 5", sub: "Вопросы 161–200", range: [160, 200] },
+      { id: "rand40", title: "Случайные 40", sub: "Микс из всех 200 вопросов", special: true },
+      { id: "all", title: "Все 200", sub: "Полный экзаменационный тест", special: true }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+    const STORAGE_KEY = "ict_quiz_stats_v1";
+    const THEME_KEY = "ict_quiz_theme_v1";
+
+    let stats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let currentBlock = null;
+    let session = []; // [{ id, text, options:[{text, isCorrect}], selected: null | idx }]
+    let currentIndex = 0;
+    let instantMode = true;
+    let lastMistakes = [];
+
+    const homeView = document.getElementById("homeView");
+    const quizView = document.getElementById("quizView");
+    const resultsView = document.getElementById("resultsView");
+    const navToggleBtn = document.getElementById("navToggleBtn");
+    const themeBtn = document.getElementById("themeBtn");
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+      themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+      themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showView(view) {
+      homeView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      resultsView.classList.add("hidden");
+      view.classList.remove("hidden");
+      navToggleBtn.classList.toggle("hidden", view !== quizView);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("blocksGrid");
+      grid.innerHTML = "";
+      BLOCKS.forEach(b => {
+        const card = document.createElement("div");
+        card.className = "block-card" + (b.special ? " special" : "");
+        const count = b.range ? b.range[1] - b.range[0] : (b.id === "rand40" ? 40 : QUESTIONS.length);
+        const st = stats[b.id];
+        const statsHtml = st
+          ? `<span>Лучший: <b>${st.best}%</b></span><span>Попыток: ${st.attempts}</span>`
+          : `<span>Ещё не пройден</span><span>—</span>`;
+        card.innerHTML = `
+          <div class="block-top">
+            <span class="block-title">${b.title}</span>
+            <span class="block-count">${count} вопр.</span>
+          </div>
+          <div class="block-sub">${b.sub}</div>
+          <div class="block-stats">${statsHtml}</div>
+        `;
+        card.addEventListener("click", () => startBlock(b));
+        grid.appendChild(card);
+      });
+    }
+
+    function buildSessionFromQuestions(rawList) {
+      const doShuffleQ = document.getElementById("shuffleQ").checked;
+      const doShuffleOpt = document.getElementById("shuffleOpt").checked;
+      let list = doShuffleQ ? shuffle(rawList) : rawList.slice();
+      return list.map(q => {
+        let opts = q[2].map((text, idx) => ({ text, isCorrect: idx === q[3] }));
+        if (doShuffleOpt) opts = shuffle(opts);
+        return { id: q[0], text: q[1], options: opts, selected: null };
+      });
+    }
+
+    function startBlock(block) {
+      currentBlock = block;
+      instantMode = document.getElementById("instantMode").checked;
+      let raw;
+      if (block.id === "rand40") raw = shuffle(QUESTIONS).slice(0, 40);
+      else if (block.id === "all") raw = QUESTIONS.slice();
+      else raw = QUESTIONS.slice(block.range[0], block.range[1]);
+      session = buildSessionFromQuestions(raw);
+      currentIndex = 0;
+      document.getElementById("blockLabel").textContent = block.title;
+      document.getElementById("qTotal").textContent = session.length;
+      showView(quizView);
+      renderQuestion();
+    }
+
+    function getLiveScore() {
+      return session.reduce((acc, item) => {
+        if (item.selected !== null && item.options[item.selected].isCorrect) return acc + 1;
+        return acc;
+      }, 0);
+    }
+
+    function renderQuestion() {
+      const item = session[currentIndex];
+      document.getElementById("qPos").textContent = currentIndex + 1;
+      document.getElementById("qOrigNum").textContent = `Question #${item.id}`;
+      document.getElementById("qText").textContent = item.text;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / session.length) * 100}%`;
+      document.getElementById("scoreLive").textContent = instantMode ? getLiveScore() : "—";
+
+      const list = document.getElementById("optionsList");
+      list.innerHTML = "";
+      const answered = item.selected !== null;
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt.text; // safe rendering for HTML tags like <p>, <a>
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        if (answered) {
+          if (instantMode) {
+            btn.disabled = true;
+            if (opt.isCorrect) btn.classList.add("correct");
+            else if (idx === item.selected) btn.classList.add("wrong");
+          } else if (idx === item.selected) {
+            btn.classList.add("selected");
+          }
+        }
+
+        btn.addEventListener("click", () => selectOption(idx));
+        list.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").textContent = currentIndex === session.length - 1 ? "Завершить" : "Далее →";
+    }
+
+    function selectOption(idx) {
+      const item = session[currentIndex];
+      if (instantMode && item.selected !== null) return;
+      item.selected = idx;
+      renderQuestion();
+    }
+
+    function finishQuiz() {
+      const total = session.length;
+      const correct = getLiveScore();
+      const pct = Math.round((correct / total) * 100);
+
+      if (currentBlock && currentBlock.id !== "mistakes") {
+        const prev = stats[currentBlock.id] || { best: 0, attempts: 0 };
+        stats[currentBlock.id] = {
+          best: Math.max(prev.best, pct),
+          attempts: prev.attempts + 1
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      }
+
+      document.getElementById("resPercent").textContent = `${pct}%`;
+      document.getElementById("resFraction").textContent = `${correct} / ${total}`;
+      document.getElementById("resTitle").textContent =
+        pct >= 90 ? "Отличный результат!" : pct >= 70 ? "Хорошая работа!" : "Стоит повторить материал";
+      document.getElementById("resSub").textContent =
+        `Блок: ${currentBlock ? currentBlock.title : "Ошибки"} · Ошибок/пропущено: ${total - correct}`;
+
+      lastMistakes = session.filter(it => it.selected === null || !it.options[it.selected].isCorrect);
+      const retryBtn = document.getElementById("retryMistakesBtn");
+      const mCont = document.getElementById("mistakesContainer");
+      const mList = document.getElementById("mistakesList");
+
+      if (lastMistakes.length > 0) {
+        retryBtn.classList.remove("hidden");
+        mCont.classList.remove("hidden");
+        mList.innerHTML = "";
+        lastMistakes.forEach(it => {
+          const div = document.createElement("div");
+          div.className = "mistake-item";
+
+          const qDiv = document.createElement("div");
+          qDiv.className = "mistake-q";
+          qDiv.textContent = `#${it.id}. ${it.text}`;
+
+          const aDiv = document.createElement("div");
+          aDiv.className = "mistake-ans";
+
+          const correctOpt = it.options.find(o => o.isCorrect);
+          const userText = it.selected !== null ? it.options[it.selected].text : "Без ответа";
+
+          const p1 = document.createElement("div");
+          const s1 = document.createElement("span");
+          s1.className = "tag-wrong";
+          s1.textContent = "Ваш ответ: ";
+          p1.appendChild(s1);
+          p1.appendChild(document.createTextNode(userText));
+
+          const p2 = document.createElement("div");
+          const s2 = document.createElement("span");
+          s2.className = "tag-correct";
+          s2.textContent = "Правильный: ";
+          p2.appendChild(s2);
+          p2.appendChild(document.createTextNode(correctOpt.text));
+
+          aDiv.appendChild(p1);
+          aDiv.appendChild(p2);
+          div.appendChild(qDiv);
+          div.appendChild(aDiv);
+          mList.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add("hidden");
+        mCont.classList.add("hidden");
+      }
+
+      renderHome();
+      showView(resultsView);
+    }
+
+    // Navigator Drawer
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function openDrawer() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      session.forEach((item, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "nav-dot";
+        dot.textContent = idx + 1;
+        if (idx === currentIndex) dot.classList.add("current");
+        if (item.selected !== null) {
+          if (instantMode) {
+            dot.classList.add(item.options[item.selected].isCorrect ? "correct" : "wrong");
+          } else {
+            dot.classList.add("answered");
+          }
+        }
+        dot.addEventListener("click", () => {
+          currentIndex = idx;
+          drawerBackdrop.classList.add("hidden");
+          renderQuestion();
+        });
+        grid.appendChild(dot);
+      });
+      drawerBackdrop.classList.remove("hidden");
+    }
+
+    navToggleBtn.addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.add("hidden"));
+    drawerBackdrop.addEventListener("click", e => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.add("hidden");
+    });
+
+    // Buttons
+    document.getElementById("homeBtn").addEventListener("click", () => showView(homeView));
+    document.getElementById("backHomeBtn").addEventListener("click", () => showView(homeView));
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIndex < session.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+    document.getElementById("finishBtn").addEventListener("click", finishQuiz);
+    document.getElementById("restartBlockBtn").addEventListener("click", () => {
+      if (currentBlock && currentBlock.id !== "mistakes") startBlock(currentBlock);
+      else showView(homeView);
+    });
+    document.getElementById("retryMistakesBtn").addEventListener("click", () => {
+      const ids = new Set(lastMistakes.map(m => m.id));
+      const raw = QUESTIONS.filter(q => ids.has(q[0]));
+      currentBlock = { id: "mistakes", title: "Работа над ошибками" };
+      session = buildSessionFromQuestions(raw);
+      currentIndex = 0;
+      document.getElementById("blockLabel").textContent = currentBlock.title;
+      document.getElementById("qTotal").textContent = session.length;
+      showView(quizView);
+      renderQuestion();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      if (quizView.classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "5") {
+        const idx = parseInt(e.key, 10) - 1;
+        if (session[currentIndex] && idx < session[currentIndex].options.length) {
+          selectOption(idx);
+        }
+      } else if (e.key === "ArrowRight") {
+        if (currentIndex < session.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      } else if (e.key === "Enter") {
+        if (currentIndex < session.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }
+    });
+
+    initTheme();
+    renderHome();
+  </script>
+</body>
+</html>
