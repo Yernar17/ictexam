@@ -20,6 +20,7 @@
       --wrong: #ef4444;
       --wrong-bg: rgba(239, 68, 68, 0.14);
       --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       --radius: 16px;
     }
@@ -39,6 +40,7 @@
       --wrong: #dc2626;
       --wrong-bg: rgba(220, 38, 38, 0.12);
       --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
       --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
 
@@ -211,6 +213,16 @@
 
     .block-card.special {
       border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .block-card.traps {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: linear-gradient(145deg, var(--card), rgba(245, 158, 11, 0.08));
+    }
+
+    .block-card.traps .block-count {
+      color: var(--warn);
+      background: var(--warn-bg);
     }
 
     .block-top {
@@ -388,6 +400,26 @@
 
     .option-btn:disabled {
       cursor: default;
+    }
+
+    .hint-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hint-title {
+      font-weight: 800;
+      color: var(--warn);
+      margin-bottom: 4px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .quiz-controls {
@@ -569,6 +601,15 @@
       line-height: 1.5;
     }
 
+    .mistake-hint {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--warn);
+      background: var(--warn-bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
     .tag-wrong { color: var(--wrong); font-weight: 700; }
     .tag-correct { color: var(--correct); font-weight: 700; }
 
@@ -598,8 +639,8 @@
     <!-- HOME VIEW -->
     <section id="homeView">
       <div class="hero">
-        <h1>ICT для 2603 СИЛАААА</h1>
-        <p>200 вопросов, разбитых на 5 блоков по 40 вопросов. Удобно для телефона и ноутбука.</p>
+        <h1>ICT Exam Tests</h1>
+        <p>200 вопросов по 40 штук + отдельный блок с вопросами-ловушками и подсказками.</p>
       </div>
 
       <div class="settings-bar">
@@ -639,6 +680,10 @@
         <div class="q-number" id="qOrigNum">Question #1</div>
         <div class="q-text" id="qText"></div>
         <div class="options-list" id="optionsList"></div>
+        <div class="hint-box hidden" id="hintBox">
+          <div class="hint-title">💡 Как легко запомнить</div>
+          <div id="hintText"></div>
+        </div>
       </div>
 
       <div class="quiz-controls">
@@ -891,7 +936,61 @@
       [200, "A security plan includes traffic filtering, suspicious-activity alerts and backups. Which combination of objectives does it address?", ["Only software licensing", "Only data formatting", "Only physical safety", "Prevention, detection and recovery", "Only information retrieval"], 3]
     ];
 
+    const TRAP_IDS = [
+      62, 63, 64, 65,
+      89, 90,
+      94, 95, 96, 97, 98, 99,
+      100, 101, 102, 103,
+      104, 105, 106, 107,
+      128, 129,
+      147, 148,
+      153, 154,
+      156, 157,
+      179, 180, 181,
+      182, 183,
+      190, 196
+    ];
+
+    const HINTS = {
+      62: "Ключевое слово: «duplicate … retaining the original» (сделать копию и оставить оригинал) → Copy and paste.",
+      63: "Ключевое слово: «relocated without leaving a duplicate» (перенести без дубликата) → Cut and paste.",
+      64: "Ключевое слово: «consecutively / range» (подряд, диапазон 3–9) → Shift-click.",
+      65: "Ключевое слово: «2, 5 and 8» (вразнобой) → Ctrl-click.",
+      89: "Ловушка в знаке! «greater than 70» = строго больше 70 (> 70). Сама 70 НЕ входит → только 71 и 90 (2 шт.).",
+      90: "Ловушка в знаке! «at least 70» = не меньше 70 (≥ 70). Сама 70 ВХОДИТ → 70, 71 и 90 (3 шт.).",
+      94: "Копирование на 2 строки вниз: B2 → B4 (+2), а $E$1 не меняется из-за знаков $. Итог: =B4*$E$1.",
+      95: "Копирование на 2 строки вниз: B3 → B5 (+2), а $E$1 не меняется из-за знаков $. Итог: =B5*$E$1.",
+      96: "Копирование на 2 строки вниз: B4 → B6 (+2), а $E$1 не меняется из-за знаков $. Итог: =B6*$E$1.",
+      97: "Копирование на 2 строки вниз: B5 → B7 (+2), а $E$1 не меняется из-за знаков $. Итог: =B7*$E$1.",
+      98: "Копирование на 2 строки вниз: B6 → B8 (+2), а $E$1 не меняется из-за знаков $. Итог: =B8*$E$1.",
+      99: "Копирование на 2 строки вниз: B7 → B9 (+2), а $E$1 не меняется из-за знаков $. Итог: =B9*$E$1.",
+      100: "AVERAGE — среднее арифметическое. Для 3, 8, 13 (шаг 5) это просто среднее число: 8.",
+      101: "AVERAGE — среднее арифметическое. Для 4, 9, 14 (шаг 5) это просто среднее число: 9.",
+      102: "AVERAGE — среднее арифметическое. Для 5, 10, 15 (шаг 5) это просто среднее число: 10.",
+      103: "AVERAGE — среднее арифметическое. Для 6, 11, 16 (шаг 5) это просто среднее число: 11.",
+      104: "«extreme valid value» (крайнее ДОПУСТИМОЕ) для 1..20 inclusive → сама граница 20 (не 21 и не 0).",
+      105: "«extreme valid value» (крайнее ДОПУСТИМОЕ) для 1..30 inclusive → сама граница 30 (не 31 и не 0).",
+      106: "«extreme valid value» (крайнее ДОПУСТИМОЕ) для 1..40 inclusive → сама граница 40 (не 41 и не 0).",
+      107: "«extreme valid value» (крайнее ДОПУСТИМОЕ) для 1..50 inclusive → сама граница 50 (не 51 и не 0).",
+      128: "Ключевое слово: «appropriate port rather than broadcasting» (умно шлёт в нужный порт) → Switch.",
+      129: "Ключевое слово: «Repeats it to the other ports» (тупо рассылает всем) → Hub.",
+      147: "Ключевые слова: «remain on server … multiple devices» (почта хранится на сервере для всех устройств) → IMAP.",
+      148: "Ключевые слова: «download-and-delete» (скачал и удалил с сервера) → POP3.",
+      153: "Ключевое слово: «URL / location» (буква L в URL) → Locator.",
+      154: "Ключевое слово: «names … without location» (буква N в URN) → URN.",
+      156: "Порт 143 → IMAP (запомни: 1-4-3 = 3 буквы и на 100 больше, чем 43; POP3 всегда меньше — 110).",
+      157: "Порт 110 → POP3 (110 < 143; старый протокол POP3 — меньший номер порта).",
+      179: "Ключевые слова: «copied … without changing» (подсмотрели/украли, но не меняли) → Confidentiality.",
+      180: "Ключевое слово: «changes grades» (изменили данные) → Integrity (целостность).",
+      181: "Ключевое слово: «inaccessible» (сервис недоступен) → Availability (доступность).",
+      182: "Ключевое слово: «disguises itself» (маскируется, как троянский конь) → Trojan horse.",
+      183: "Ключевое слово: «spreads independently» (сам ползёт по сети) → Worm (червь).",
+      190: "Ключевое слово: «storage failure … recovery» (отказ диска, как восстановить) → Separate backup copies.",
+      196: "Ключевые слова: «encrypts … deletes … recovery» (шифрование не спасёт от удаления) → Maintain backups."
+    };
+
     const BLOCKS = [
+      { id: "traps", title: "🔥 Ловушки / Похожие", sub: "Вопросы-близнецы с подсказками", traps: true, ids: TRAP_IDS },
       { id: "b1", title: "Блок 1", sub: "Вопросы 1–40", range: [0, 40] },
       { id: "b2", title: "Блок 2", sub: "Вопросы 41–80", range: [40, 80] },
       { id: "b3", title: "Блок 3", sub: "Вопросы 81–120", range: [80, 120] },
@@ -907,7 +1006,7 @@
 
     let stats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let currentBlock = null;
-    let session = []; // [{ id, text, options:[{text, isCorrect}], selected: null | idx }]
+    let session = [];
     let currentIndex = 0;
     let instantMode = true;
     let lastMistakes = [];
@@ -955,8 +1054,12 @@
       grid.innerHTML = "";
       BLOCKS.forEach(b => {
         const card = document.createElement("div");
-        card.className = "block-card" + (b.special ? " special" : "");
-        const count = b.range ? b.range[1] - b.range[0] : (b.id === "rand40" ? 40 : QUESTIONS.length);
+        card.className = "block-card" + (b.traps ? " traps" : b.special ? " special" : "");
+        const count = b.ids
+          ? b.ids.length
+          : b.range
+            ? b.range[1] - b.range[0]
+            : (b.id === "rand40" ? 40 : QUESTIONS.length);
         const st = stats[b.id];
         const statsHtml = st
           ? `<span>Лучший: <b>${st.best}%</b></span><span>Попыток: ${st.attempts}</span>`
@@ -989,9 +1092,16 @@
       currentBlock = block;
       instantMode = document.getElementById("instantMode").checked;
       let raw;
-      if (block.id === "rand40") raw = shuffle(QUESTIONS).slice(0, 40);
-      else if (block.id === "all") raw = QUESTIONS.slice();
-      else raw = QUESTIONS.slice(block.range[0], block.range[1]);
+      if (block.ids) {
+        const idSet = new Set(block.ids);
+        raw = QUESTIONS.filter(q => idSet.has(q[0]));
+      } else if (block.id === "rand40") {
+        raw = shuffle(QUESTIONS).slice(0, 40);
+      } else if (block.id === "all") {
+        raw = QUESTIONS.slice();
+      } else {
+        raw = QUESTIONS.slice(block.range[0], block.range[1]);
+      }
       session = buildSessionFromQuestions(raw);
       currentIndex = 0;
       document.getElementById("blockLabel").textContent = block.title;
@@ -1028,7 +1138,7 @@
         letterSpan.textContent = LETTERS[idx];
 
         const textSpan = document.createElement("span");
-        textSpan.textContent = opt.text; // safe rendering for HTML tags like <p>, <a>
+        textSpan.textContent = opt.text;
 
         btn.appendChild(letterSpan);
         btn.appendChild(textSpan);
@@ -1046,6 +1156,16 @@
         btn.addEventListener("click", () => selectOption(idx));
         list.appendChild(btn);
       });
+
+      const hintBox = document.getElementById("hintBox");
+      const hintText = document.getElementById("hintText");
+      const isWrong = answered && instantMode && !item.options[item.selected].isCorrect;
+      if (isWrong && HINTS[item.id]) {
+        hintText.textContent = HINTS[item.id];
+        hintBox.classList.remove("hidden");
+      } else {
+        hintBox.classList.add("hidden");
+      }
 
       document.getElementById("prevBtn").disabled = currentIndex === 0;
       document.getElementById("nextBtn").textContent = currentIndex === session.length - 1 ? "Завершить" : "Далее →";
@@ -1120,6 +1240,14 @@
           aDiv.appendChild(p2);
           div.appendChild(qDiv);
           div.appendChild(aDiv);
+
+          if (HINTS[it.id]) {
+            const hDiv = document.createElement("div");
+            hDiv.className = "mistake-hint";
+            hDiv.textContent = `💡 ${HINTS[it.id]}`;
+            div.appendChild(hDiv);
+          }
+
           mList.appendChild(div);
         });
       } else {
